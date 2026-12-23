@@ -1,0 +1,12 @@
+[Unit]
+Description=Allow processor and graphics 25 watts under longer load (this laptop's default is 17)
+# Also after a wake-up: the firmware can set its own limit again then.
+After=thermald.service suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
+ConditionPathExists=/sys/class/powercap/intel-rapl-mmio:0/constraint_0_power_limit_uw
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/sh -c 'echo 25000000 > /sys/class/powercap/intel-rapl-mmio:0/constraint_0_power_limit_uw'
+
+[Install]
+WantedBy=multi-user.target suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
